@@ -1,0 +1,260 @@
+/* 커스텀 스타일 및 애니메이션 */
+
+/* 페이드인 애니메이션 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 페이드인 클래스 */
+.fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.fade-in-left {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.fade-in-right {
+    animation: slideInRight 0.8s ease-out;
+}
+
+.fade-in-up {
+    animation: slideInUp 0.8s ease-out;
+}
+
+/* 스무스 스크롤 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 네비게이션 링크 호버 효과 */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #2563eb;
+    transition: width 0.3s ease-out;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* 카드 호버 효과 */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* 버튼 호버 효과 개선 */
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* 스크롤바 스타일 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1e40af;
+}
+
+/* 선택 텍스트 색상 */
+::selection {
+    background-color: #3b82f6;
+    color: white;
+}
+
+/* 링크 기본 스타일 */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 모바일 메뉴 닫기 스타일 */
+#mobileMenu {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* 불릿 포인트 색상 */
+li::marker {
+    color: #3b82f6;
+}
+
+/* 큰 제목 호버 효과 */
+h2 {
+    position: relative;
+    display: inline-block;
+}
+
+/* 섹션 패딩 조정 */
+section {
+    scroll-margin-top: 64px;
+}
+
+/* 프로젝트 카드 그림자 효과 */
+.shadow-md {
+    transition: box-shadow 0.3s ease;
+}
+
+.shadow-md:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* 프로필 이미지 원형 크기 조정 */
+.w-32 {
+    animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+/* 경력 카드 스타일 개선 */
+.bg-white {
+    transition: all 0.3s ease;
+}
+
+/* Intersection Observer 애니메이션 */
+.animate-on-scroll {
+    opacity: 0;
+}
+
+.animate-on-scroll.visible {
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+/* 반응형 디자인 조정 */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem !important;
+    }
+
+    h2 {
+        font-size: 1.875rem !important;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+}
+
+/* 다크모드 준비 (나중에 추가 가능) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1f2937;
+        color: #f3f4f6;
+    }
+
+    .bg-white {
+        background-color: #374151;
+    }
+
+    .text-gray-900 {
+        color: #f3f4f6;
+    }
+
+    .text-gray-600,
+    .text-gray-700 {
+        color: #d1d5db;
+    }
+
+    .border-white {
+        border-color: #4b5563;
+    }
+}
+
+/* SNS 카드 인스타그램 그라데이션 호버 */
+.sns-card:has(.instagram-hover):hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;
+    border-color: #dc2743 !important;
+}
+
+/* 프린트 스타일 (PDF 출력용) */
+@media print {
+    nav,
+    footer {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+    }
+
+    section {
+        page-break-inside: avoid;
+    }
+}
